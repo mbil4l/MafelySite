@@ -1,0 +1,53 @@
+---
+const steps = [
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="11"/><path d="M9 14c0-2.76 2.24-5 5-5s5 2.24 5 5-2.24 5-5 5"/><circle cx="14" cy="14" r="2"/></svg>`,
+    iconColor: 'text-mint',
+    heading: 'Discover communities',
+    body: 'Find groups built around the things you\'re already into — and the things you\'ve been meaning to try.',
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.35-4.35"/><circle cx="11" cy="11" r="3"/></svg>`,
+    iconColor: 'text-lavender',
+    heading: 'Find your people, nearby',
+    body: 'See who around you shares your interests, in real time. Proximity turns a digital match into a real one.',
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h18v13a2 2 0 01-2 2H7a2 2 0 01-2-2V6z"/><path d="M5 6l9 8 9-8"/></svg>`,
+    iconColor: 'text-coral',
+    heading: 'Connect for real',
+    body: 'Chat, plan, and show up — Mafely is built for actually meeting up, not just scrolling.',
+  },
+];
+---
+
+<section class="bg-soft-cream py-20 md:py-28">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section header -->
+    <div class="text-center mb-14">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#EFEAFE] text-lavender mb-4">
+        How it works
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-dark-brown leading-snug">
+        Built for <span class="text-plum">real connection.</span>
+      </h2>
+    </div>
+
+    <!-- 3-column grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      {steps.map((step, i) => (
+        <div class="bg-cream rounded-2xl p-8 border border-[#ECDDC9] flex flex-col gap-4 hover:shadow-md transition-shadow">
+          <!-- Step number + icon -->
+          <div class="flex items-start justify-between">
+            <div class={`${step.iconColor}`} set:html={step.icon} />
+            <span class="text-5xl font-display font-semibold text-[#ECDDC9] leading-none select-none">
+              {i + 1}
+            </span>
+          </div>
+          <h3 class="font-body text-base font-semibold text-coral leading-snug">{step.heading}</h3>
+          <p class="text-taupe text-sm leading-relaxed">{step.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

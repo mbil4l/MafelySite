@@ -1,0 +1,11 @@
+name = "mafely-site"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "./dist"
+
+# Bind names only — actual values go in .dev.vars (local) or the Cloudflare Pages dashboard (prod).
+# These tell Wrangler which env var names the function expects; no secret values here.
+[vars]
+# SUPABASE_URL = set in .dev.vars or CF Pages dashboard
+# SUPABASE_SERVICE_ROLE_KEY = set in .dev.vars or CF Pages dashboard (secret)
+# TURNSTILE_SECRET_KEY = set in .dev.vars or CF Pages dashboard (secret)
+# PUBLIC_TURNSTILE_SITE_KEY = set in .dev.vars and CF Pages env vars (public, safe to expose)

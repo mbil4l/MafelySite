@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@import "@fontsource/fraunces/latin.css";
+@import "@fontsource/inter/latin.css";
+
+@theme {
+  /* Brand colors */
+  --color-plum: #5B2E59;
+  --color-mint: #7BDCC4;
+  --color-lavender: #8B7CF6;
+  --color-coral: #FF8A70;
+  --color-yellow: #FFD166;
+  --color-cream: #FFF4E8;
+  --color-dark-brown: #1E1410;
+  --color-cocoa: #2A1D19;
+  --color-taupe: #4B3B34;
+  --color-soft-cream: #FFF0DB;
+  --color-warm-ivory: #FFE7C2;
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+/* CSS custom properties for direct var() usage */
+:root {
+  --gradient-mint-lavender: linear-gradient(135deg, #7BDCC4 0%, #8B7CF6 100%);
+  --gradient-lavender-coral: linear-gradient(135deg, #8B7CF6 0%, #FF8A70 100%);
+  --gradient-mint-yellow: linear-gradient(135deg, #7BDCC4 0%, #FFD166 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #1E1410;
+  color: #FFE7C2;
+}

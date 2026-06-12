@@ -1,0 +1,8 @@
+# Copy this file to .dev.vars and fill in your actual values.
+# .dev.vars is gitignored — never commit real secrets.
+# Used by: wrangler pages dev ./dist
+
+SUPABASE_URL=https://your-project-ref.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key-here
+TURNSTILE_SECRET_KEY=your-turnstile-secret-key-here
+PUBLIC_TURNSTILE_SITE_KEY=your-turnstile-site-key-here
