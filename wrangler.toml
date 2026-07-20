@@ -1,3 +1,6 @@
+# Cloudflare Pages (static Astro + Functions in ./functions).
+# Git deploy: build command = "npm run build", output directory = "dist".
+# Do NOT set a deploy command to "wrangler deploy" — use "wrangler pages deploy" or leave deploy empty.
 name = "mafely-site"
 compatibility_date = "2024-09-23"
 pages_build_output_dir = "./dist"

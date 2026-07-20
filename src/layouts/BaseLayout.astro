@@ -64,7 +64,7 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://mafely.com');
       // Scroll-reveal: fade/slide sections in as they enter the viewport.
       // Fully skipped (content shown immediately) when the user prefers reduced motion.
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const revealEls = document.querySelectorAll<HTMLElement>('.reveal');
+      const revealEls = document.querySelectorAll('.reveal');
 
       if (reduceMotion || !('IntersectionObserver' in window)) {
         revealEls.forEach((el) => el.classList.add('is-visible'));

@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source "../**/*.{astro,html,js,jsx,ts,tsx}";
+
 @import "@fontsource/fraunces/latin.css";
 @import "@fontsource/inter/latin.css";
 

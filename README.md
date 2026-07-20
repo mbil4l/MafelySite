@@ -52,14 +52,31 @@ The site will be available at `http://localhost:8788`. The waitlist form at `/ap
 1. Push to GitHub.
 2. In Cloudflare Pages dashboard → Create project → Connect to Git.
 3. Set build command: `npm run build`, output directory: `dist`.
-4. Add all environment variables/secrets in Settings → Environment variables.
-5. Every push to `main` auto-deploys.
+4. **Leave the deploy command empty.** Do not use `wrangler deploy` — that is for Workers and will fail or deploy without your `dist` assets (CSS/JS 404).
+5. Set **Node.js version** to **22** (Environment variables → `NODE_VERSION=22`, or rely on the repo’s `.node-version` file).
+6. Add all environment variables/secrets in Settings → Environment variables.
+7. Every push to `main` auto-deploys.
 
 **Option B — Wrangler CLI:**
 ```bash
-npm run build
-npx wrangler pages deploy ./dist --project-name=mafely-site
+npm run deploy
+# equivalent to: npm run build && wrangler pages deploy
 ```
+
+### CSS / assets not loading?
+
+In the Cloudflare dashboard, confirm:
+
+| Setting | Correct value |
+|---|---|
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Deploy command | *(empty)* |
+| Project type | **Pages** (not Workers) |
+
+Then hard-refresh the site (Ctrl+Shift+R). In DevTools → Network, `/_astro/*.css` should return **200** with `Content-Type: text/css`.
+
+If the deploy command is set to `npx wrangler deploy`, remove it or replace with `npm run deploy` — otherwise static assets in `dist/_astro/` never get uploaded.
 
 ## Post-deploy checklist
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-07-20 — Cloudflare Pages CSS/deploy fix
+
+### Changed
+- `src/styles/global.css` — added Tailwind v4 `@source` glob so utility classes are generated reliably in CI/Linux builds
+- `wrangler.toml` — documented Pages-only deploy settings (`pages_build_output_dir`; do not use `wrangler deploy`)
+- `package.json` — added `deploy` and `pages:dev` scripts using `wrangler pages deploy` / `wrangler pages dev`
+- `README.md` — Cloudflare build settings table + CSS troubleshooting (empty deploy command, Node 22, `dist` output)
+- `.node-version` — pin Node 22 for Cloudflare Pages builds
+
+### Fixed
+- `src/layouts/BaseLayout.astro` — removed TypeScript generic from inline reveal script
+
 ## 2026-06-30 — Interactive React islands (Motion + cobe)
 
 ### Added
