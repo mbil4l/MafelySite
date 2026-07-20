@@ -1,5 +1,37 @@
 # Changelog
 
+## 2026-06-30 — Interactive React islands (Motion + cobe)
+
+### Added
+- React support in Astro: `@astrojs/react` integration in `astro.config.mjs`; `react`, `react-dom`, `motion`, `clsx`, `tailwind-merge`, `cobe` deps
+- shadcn-style structure: `@/*` path alias + JSX config in `tsconfig.json`, `src/lib/utils.ts` (`cn` helper). In Astro, `/components/ui` lives at `src/components/ui` (the `@/*` alias maps to `src/*`)
+- `src/components/ui/text-roll.tsx` — per-letter hover "roll" (Motion). Recolored default to `soft-cream`; callers override with palette accents
+- `src/components/ui/cobe-globe-pulse.tsx` — draggable WebGL globe. Recolored to Mafely (plum landmasses, mint markers/arcs, dark-brown marker ring); markers = launch cities
+- `src/components/ui/manifesto-words.tsx` — React island pairing TextRoll (hover) with a Motion `whileInView` staggered entrance; respects reduced-motion
+- `src/components/Manifesto.astro` — "More than an app" section mounting the words island (`client:visible`) on plum
+- `src/components/GlobeSection.astro` — "From your street to the whole world" section mounting `GlobePulse` (`client:visible`) with 10 Mafely city markers + city chips + CTA
+
+### Changed
+- `src/pages/index.astro` — Order now: Hero → Interests → Manifesto → AppPreview → HowItWorks → Community → GlobeSection → Waitlist
+- Both islands are code-split and hydrate only when scrolled into view (`client:visible`), keeping initial JS at zero for the static shell
+
+## 2026-06-30 — Landing page redesign
+
+### Added
+- `src/components/Interests.astro` — Two-row auto-scrolling marquee of interest/topic pills (palette-colored, edge-faded, pauses on hover, wraps statically under reduced-motion)
+- `src/components/Community.astro` — "Real people nearby" section: 6 illustrative profile cards (avatar, role, distance, interest chips) + a 4-up stats band
+- Motion system in `src/styles/global.css` — scroll-reveal (`.reveal` + stagger `.reveal-d1..4`), `marquee`/`marquee-track`, and `float-soft` utilities; all decorative motion gated behind `prefers-reduced-motion`
+- IntersectionObserver scroll-reveal script + `<noscript>` fallback in `src/layouts/BaseLayout.astro`
+
+### Changed
+- `src/components/Hero.astro` — Live "Early access is opening" badge, dual CTA (primary + "See how it works"), avatar-cluster social proof ("2,400+ people…"), floating gradient blobs, staggered entrance
+- `src/components/Header.astro` — Transparent → blurred/translucent backdrop on scroll; CTA now visible on mobile; logo hover
+- `src/components/HowItWorks.astro` — `#how` anchor, per-step accent theming, gradient connector line, icon tiles, hover lift, reveal
+- `src/components/AppPreview.astro` — Section moved to cocoa for tonal rhythm, gentle float + reveal on phone/copy
+- `src/components/WaitlistForm.astro` — Reveal on intro copy (form/Turnstile logic unchanged)
+- `src/components/Footer.astro` — Quick links (How it works, Early access, Contact)
+- `src/pages/index.astro` — New section order: Hero → Interests → AppPreview → HowItWorks → Community → Waitlist
+
 ## 2026-06-12 — Initial build
 
 ### Added

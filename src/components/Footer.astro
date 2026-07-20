@@ -30,9 +30,16 @@ const year = new Date().getFullYear();
       <p class="text-taupe text-xs">Find your people. Fuel your passions.</p>
     </div>
 
-    <!-- Copyright -->
-    <p class="text-taupe text-xs">
-      &copy; {year} Mafely. All rights reserved.
-    </p>
+    <!-- Links + copyright -->
+    <div class="flex flex-col items-center sm:items-end gap-3">
+      <nav class="flex items-center gap-5" aria-label="Footer">
+        <a href="#how" class="text-warm-ivory/80 hover:text-soft-cream text-sm transition-colors">How it works</a>
+        <a href="#waitlist" class="text-warm-ivory/80 hover:text-soft-cream text-sm transition-colors">Early access</a>
+        <a href="mailto:hello@mafely.com" class="text-warm-ivory/80 hover:text-soft-cream text-sm transition-colors">Contact</a>
+      </nav>
+      <p class="text-taupe text-xs">
+        &copy; {year} Mafely. All rights reserved.
+      </p>
+    </div>
   </div>
 </footer>

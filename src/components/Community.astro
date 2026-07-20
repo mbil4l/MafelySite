@@ -1,0 +1,91 @@
+---
+// Illustrative sample profiles — representative of the kind of people & interests
+// on Mafely. Replace with real data once profiles exist.
+const profiles = [
+  { initial: 'A', name: 'Alex R.', role: 'Photographer', dist: '0.4 mi', accent: 'mint', tags: ['Photography', 'Coffee'] },
+  { initial: 'P', name: 'Priya S.', role: 'Trail runner', dist: '1.2 mi', accent: 'lavender', tags: ['Running', 'Yoga'] },
+  { initial: 'M', name: 'Marcus T.', role: 'Game night host', dist: '0.8 mi', accent: 'coral', tags: ['Board Games', 'Coffee'] },
+  { initial: 'L', name: 'Lena K.', role: 'Vinyl collector', dist: '2.1 mi', accent: 'yellow', tags: ['Vinyl', 'Live Music'] },
+  { initial: 'D', name: 'Diego M.', role: 'Climber', dist: '1.6 mi', accent: 'mint', tags: ['Climbing', 'Camping'] },
+  { initial: 'Y', name: 'Yuki N.', role: 'Illustrator', dist: '0.9 mi', accent: 'lavender', tags: ['Street Art', 'Film'] },
+];
+
+const accentMap: Record<string, { avatar: string; chip: string }> = {
+  mint: { avatar: 'bg-mint text-dark-brown', chip: 'bg-mint/15 text-mint' },
+  lavender: { avatar: 'bg-lavender text-soft-cream', chip: 'bg-lavender/20 text-lavender' },
+  coral: { avatar: 'bg-coral text-dark-brown', chip: 'bg-coral/15 text-coral' },
+  yellow: { avatar: 'bg-yellow text-dark-brown', chip: 'bg-yellow/15 text-yellow' },
+};
+
+const stats = [
+  { value: '2,400+', label: 'On the early-access waitlist', color: 'text-mint' },
+  { value: '60+', label: 'Interest communities forming', color: 'text-lavender' },
+  { value: '12', label: 'Cities lighting up', color: 'text-coral' },
+  { value: '0', label: 'Ads. Ever.', color: 'text-yellow' },
+];
+---
+
+<section class="bg-dark-brown py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="reveal text-center max-w-2xl mx-auto mb-14">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#43243F] text-mint mb-4">
+        Your neighborhood
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-soft-cream leading-snug">
+        Real people. Real interests.<br class="hidden sm:block" />
+        <span class="text-coral">Right nearby.</span>
+      </h2>
+      <p class="mt-4 text-warm-ivory leading-relaxed">
+        No endless swiping into the void. See the humans around you who are into the same things — and actually up for meeting.
+      </p>
+    </div>
+
+    <!-- Profile cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {profiles.map((p, i) => {
+        const a = accentMap[p.accent];
+        return (
+          <div class={`reveal reveal-d${(i % 3) + 1} group bg-cocoa rounded-2xl p-5 border border-white/5 hover:border-white/10 hover:-translate-y-1 transition-all duration-200`}>
+            <div class="flex items-center gap-3">
+              <div class={`w-12 h-12 rounded-full flex items-center justify-center text-base font-semibold flex-shrink-0 ${a.avatar}`}>
+                {p.initial}
+              </div>
+              <div class="min-w-0">
+                <p class="text-soft-cream font-semibold leading-tight truncate">{p.name}</p>
+                <p class="text-warm-ivory/70 text-sm leading-tight">
+                  <span class="text-warm-ivory/90">{p.role}</span>
+                  <span class="mx-1.5 opacity-40">·</span>
+                  <span class="tabular-nums">{p.dist}</span>
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-4">
+              {p.tags.map((t) => (
+                <span class={`px-3 py-1 rounded-full text-xs font-semibold ${a.chip}`}>{t}</span>
+              ))}
+            </div>
+            <div class="mt-5 flex items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 text-mint text-sm font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-mint"></span>
+                Wants to meet up
+              </span>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+
+    <!-- Stats band -->
+    <div class="reveal mt-16 rounded-3xl bg-cocoa border border-white/5 px-6 py-10 sm:px-10">
+      <dl class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        {stats.map((s) => (
+          <div>
+            <dt class={`font-display text-4xl sm:text-5xl font-semibold tabular-nums ${s.color}`}>{s.value}</dt>
+            <dd class="mt-2 text-warm-ivory text-sm leading-snug">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

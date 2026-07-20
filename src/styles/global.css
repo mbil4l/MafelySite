@@ -37,3 +37,106 @@ body {
   background-color: #1E1410;
   color: #FFE7C2;
 }
+
+/* ============================================================
+   Motion utilities
+   All decorative motion is gated behind prefers-reduced-motion.
+   ============================================================ */
+
+/* --- Scroll reveal --- */
+.reveal {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-d1 { transition-delay: 80ms; }
+  .reveal-d2 { transition-delay: 160ms; }
+  .reveal-d3 { transition-delay: 240ms; }
+  .reveal-d4 { transition-delay: 320ms; }
+}
+
+/* --- Marquee (horizontal auto-scroll) --- */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.marquee {
+  overflow: hidden;
+  /* Fade the edges so pills slide in/out softly */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 45s linear infinite;
+}
+
+.marquee-track--reverse {
+  animation-name: marquee-right;
+  animation-duration: 52s;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* --- Gentle float --- */
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .float-soft { animation: float-soft 6s ease-in-out infinite; }
+  .float-soft-slow { animation: float-soft 8.5s ease-in-out infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+  /* The duplicate copy only exists for a seamless loop; hide it when static. */
+  .marquee-dup { display: none; }
+  /* Drop the edge fade so wrapped, centered pills aren't clipped. */
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  html { scroll-behavior: auto; }
+}
