@@ -1,5 +1,6 @@
 import { Categories } from '@/components/Categories';
 import { Glance } from '@/components/Glance';
+import { Headline } from '@/components/Headline';
 import { HobbyType } from '@/components/HobbyType';
 import { HowItWorks } from '@/components/HowItWorks';
 import { Phone } from '@/components/Phone';
@@ -46,12 +47,10 @@ export default function Home() {
       <section className="overflow-hidden bg-gold">
         <div className={`${wrap} grid gap-x-12 lg:grid-cols-[1.35fr_1fr]`}>
           <div className="py-14 sm:py-20 lg:py-28">
-            <h1 className="text-[2.75rem] leading-[1.02] sm:text-6xl xl:text-7xl">
-              Find something to do tonight, and someone to do it with.
-            </h1>
+            <Headline />
             <p className="mt-6 max-w-xl text-lg sm:text-xl">
-              Mafely is an app that shows you the people and events near you that match your hobbies. Ping pong after
-              work, a hike on Saturday, a board game that needs a fourth.
+              Discover local events, meet people who share your interests, and turn shared experiences into lasting
+              friendships.
             </p>
             <div className="mt-9">
               <WaitlistForm />

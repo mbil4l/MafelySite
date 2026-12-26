@@ -10,7 +10,7 @@ const poppins = Poppins({ weight: ['400', '500', '600'], subsets: ['latin'], var
 
 const title = 'Mafely: people and events near you, matched to your hobbies';
 const description =
-  'Mafely is an app that shows you the people and events near you that match your hobbies, so you can make a plan and meet up. Join the waitlist for early access.';
+  'Discover local events, meet people who share your interests, and turn shared experiences into lasting friendships. Join the waitlist for early access.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mafely.com'),

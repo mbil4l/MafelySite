@@ -2,6 +2,7 @@
 
 import Script from 'next/script';
 import { useId, useRef, useState } from 'react';
+import { HEADLINES } from '@/lib/headlines';
 
 type Turnstile = {
   render: (el: HTMLElement, options: Record<string, unknown>) => string;
@@ -67,7 +68,7 @@ export function WaitlistForm() {
       const res = await fetch('/api/waitlist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, turnstileToken }),
+        body: JSON.stringify({ email, turnstileToken, headline: HEADLINES[window.firstHeadline ?? -1] }),
       });
       const { status } = (await res.json()) as { status: string };
       if (status !== 'ok' && status !== 'duplicate') throw new Error(status);

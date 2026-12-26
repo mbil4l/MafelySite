@@ -14,6 +14,7 @@ Marketing site for [Mafely](https://mafely.com). Collects waitlist emails via a 
 - `src/app/page.tsx` — the page and its copy
 - `src/components/` — sections with behaviour: how it works, hobby type, waitlist form
 - `src/screens/` — screenshots of the real app with sample people. Replace them when the app changes
+- `src/lib/headlines.ts` — home page headlines. Each sign-up saves the first one the visitor saw; `supabase/headline-report.sql` ranks them
 - `src/lib/hobby-type.ts` — hobby card rules, copied from the app's `features/onboarding/result.ts`
 - `src/app/{privacy,terms,guidelines}/page.tsx` — the legal pages. They describe what the app really does, so update them, and their date, when the app's data, permissions or outside services change
 - `functions/api/waitlist.ts` — the signup endpoint

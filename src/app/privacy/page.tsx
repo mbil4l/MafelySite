@@ -15,8 +15,10 @@ const SECTIONS: LegalSection[] = [
     body: (
       <>
         <p>
-          When you join the waitlist we store your email address, the date you signed up, and a note that you came from
-          this page. We use it to email you when early access opens. We keep it until that email has gone out and we no
+          When you join the waitlist we store your email address, the date you signed up, and which headline you saw
+          first on our home page. We use your email address to tell you when early access opens. To learn which headlines
+          work, we also count how many people who saw each one signed up, and how many later opened an app account with
+          the same email address and joined an event. We keep all of this until that email has gone out and we no
           longer need the list, or until you ask us to remove you, whichever is first.
         </p>
         <p>

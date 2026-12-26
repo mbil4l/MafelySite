@@ -1,3 +1,5 @@
+import { HEADLINES } from '../../src/lib/headlines';
+
 interface Env {
   SUPABASE_URL: string;
   SUPABASE_SERVICE_ROLE_KEY: string;
@@ -7,6 +9,7 @@ interface Env {
 interface RequestBody {
   email?: unknown;
   turnstileToken?: unknown;
+  headline?: unknown;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -22,6 +25,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
   const turnstileToken = typeof body.turnstileToken === 'string' ? body.turnstileToken : '';
+
+  // Only a headline we wrote goes into the database.
+  const headline = HEADLINES.find((h) => h === body.headline);
 
   // 1. Validate email
   if (!EMAIL_RE.test(email)) {
@@ -61,7 +67,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
         Prefer: 'return=minimal',
       },
-      body: JSON.stringify({ email, source: 'landing_page' }),
+      body: JSON.stringify({ email, source: headline ? `headline: ${headline}` : 'landing_page' }),
     });
   } catch (err) {
     console.error('Supabase insert failed', err);
