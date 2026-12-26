@@ -16,7 +16,7 @@ const SCREENS = [
   { title: 'Pokes', text: 'For when “hey” feels like too much. Add an idea, a message or an event, or just poke.', screen: poke, alt: 'Poking Sara, with an optional idea and an optional message, or an event invite instead.' },
   { title: 'Contact card', text: 'Keep your number and socials in one place. Friends see all of it, and you choose what others see.', screen: contacts, alt: 'June’s contact card with a phone number, Instagram, WhatsApp and Discord, each showing who can see it.' },
   { title: 'Badges and quests', text: 'Small quests that start over every Monday, and badges for getting out more.', screen: badges, alt: 'This week’s quests, such as sending two pokes, above a list of badges with progress bars.' },
-  { title: 'Your first four weeks', text: 'A short plan that starts easy, for when you’re not sure what to do first.', screen: plan, alt: 'June’s plan with 9 of 16 tasks done. Week 1, Settle in, is open.' },
+  { title: 'Your first four weeks', text: 'A short plan that starts easy, for when you’re not sure what to do first.', screen: plan, alt: 'June’s plan with 10 of 16 tasks done. Weeks 1 and 2 are finished, and week 3, Make plans, is open.' },
 ];
 
 export function Glance() {

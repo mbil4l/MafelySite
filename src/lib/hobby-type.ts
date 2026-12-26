@@ -62,7 +62,7 @@ export function hobbyCard(picks: string[]) {
     .sort((a, b) => b.count - a.count);
   if (ranked.length === 0) {
     return {
-      title: 'Blank Canvas', line: 'Nothing picked yet, which means everything is still possible.', accent: '#E4B868',
+      title: 'Blank Canvas', line: 'Nothing picked yet, which means everything is still possible.', accent: '#FFC30B',
       saturday: 'Say yes to the first good invite', brings: 'Fresh eyes', icebreaker: 'What should I try first?', mix: [],
     };
   }

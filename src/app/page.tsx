@@ -1,9 +1,9 @@
+import { Categories } from '@/components/Categories';
 import { Glance } from '@/components/Glance';
 import { HobbyType } from '@/components/HobbyType';
 import { HowItWorks } from '@/components/HowItWorks';
 import { Phone } from '@/components/Phone';
 import { WaitlistForm } from '@/components/WaitlistForm';
-import { HOBBIES } from '@/lib/hobbies';
 import hobbies from '@/screens/hobbies.webp';
 import home from '@/screens/home.webp';
 
@@ -83,30 +83,17 @@ export default function Home() {
       </section>
 
       <section id="hobbies" className="bg-plum py-20 text-paper lg:py-28">
-        <div className={`${wrap} grid gap-14 lg:grid-cols-[1fr_1.9fr] lg:gap-20`}>
+        <div className={`${wrap} grid items-center gap-14 lg:grid-cols-[1.5fr_1fr] lg:gap-20`}>
           <div>
-            <h2 className="text-5xl leading-[1.05] sm:text-6xl">All {Object.values(HOBBIES).flat().length} hobbies in the app</h2>
-            <p className="mt-5 max-w-lg text-lg">Pick up to five when you set up, and add as many as you like later.</p>
-            <Phone
-              src={hobbies}
-              alt="The hobby picker: Table Tennis, Board Games and Hiking are picked, with the rest listed by category."
-              className="mt-10 max-w-xs lg:sticky lg:top-20"
-            />
+            <h2 className="text-5xl leading-[1.05] sm:text-6xl">What are you into?</h2>
+            <p className="mt-5 max-w-lg text-lg">These are the kinds of hobbies you choose from in the app. Tap one.</p>
+            <Categories />
           </div>
-          <dl className="gap-x-12 sm:columns-2">
-            {Object.entries(HOBBIES).map(([category, list]) => (
-              <div key={category} className="break-inside-avoid pb-8">
-                <dt className="font-display text-2xl text-gold">{category}</dt>
-                <dd className="mt-2">
-                  <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
-                    {list.map((hobby) => (
-                      <li key={hobby}>{hobby}</li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <Phone
+            src={hobbies}
+            alt="The hobby picker in the app: Table Tennis, Board Games and Hiking are picked, with more hobbies below, grouped by category."
+            className="mx-auto w-full max-w-xs"
+          />
         </div>
       </section>
 
