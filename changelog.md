@@ -12,7 +12,7 @@
 ### Added
 - `src/app/{privacy,terms,guidelines}/page.tsx`, `src/components/LegalPage.tsx` — Privacy Policy, Terms of Service and Community Guidelines for the site and the app, written from the app's code. `/privacy#delete` and `/guidelines#child-safety` are the pages Google Play asks for
 - `src/app/page.tsx` — table comparing Mafely with group event sites and weekly dinners with strangers, without naming anyone
-- `src/components/Headline.tsx` — 40 headlines at the top of the home page, starting on a random one each visit and changing every 7 seconds with a fade. It has a pause button and stays still for people who turned off motion
+- `src/components/Headline.tsx` — six headlines at the top of the home page, starting on a random one each visit and changing every 5 seconds with a fade. It has a pause button and stays still for people who turned off motion
 - `functions/api/waitlist.ts`, `supabase/headline-report.sql` — each sign-up saves the first headline seen; the report counts sign-ups, app accounts and people who joined an event per headline
 - `src/components/Categories.tsx` — the app's hobby categories as chips you can tap, next to the app's hobby picker, after the hobby type section
 - `src/components/Glance.tsx` — eight more app screens at a glance: setup, hobby card, friend code, map, pokes, contact card, badges, first four weeks

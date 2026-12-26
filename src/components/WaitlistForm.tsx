@@ -115,7 +115,7 @@ export function WaitlistForm() {
       <p id={`${id}-note`} role="status" className={done ? 'text-xl font-semibold' : 'mt-3 text-sm font-medium'}>
         {state === 'ok' && 'You’re on the list. We’ll email you when early access opens.'}
         {state === 'duplicate' && 'You’re already on the list. We’ll email you when early access opens.'}
-        {!done && (error || 'One email when early access opens. Nothing else.')}
+        {!done && (error || 'Early access invitations will be sent by email.')}
       </p>
       {!done && (
         <p className="mt-1 text-sm">

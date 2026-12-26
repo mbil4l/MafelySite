@@ -9,7 +9,7 @@ declare global {
   }
 }
 
-const EVERY_MS = 7000;
+const EVERY_MS = 5000;
 const FADE_MS = 500; // matches duration-500
 
 // Runs before the first paint, so each visit starts on its own headline without a flash of another one.
@@ -38,7 +38,7 @@ export function Headline() {
   return (
     <div className="relative">
       {/* Always as tall as the longest headline, so the form below never moves. */}
-      <h1 className="flex min-h-[4lh] items-end text-[2.75rem] leading-[1.02] sm:min-h-[3lh] sm:text-6xl xl:pr-12 xl:text-7xl">
+      <h1 className="flex min-h-[4lh] items-end text-[2.75rem] leading-[1.02] min-[360px]:min-h-[3lh] sm:text-6xl xl:pr-12 xl:text-7xl">
         <span
           id="headline"
           data-picked={typeof window === 'undefined' ? undefined : true}
