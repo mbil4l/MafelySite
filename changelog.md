@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-26 — Next.js and a full redesign
+
+### Changed
+- Astro replaced by Next.js 16 (static export to `dist/`). Cloudflare Pages settings, `functions/` and the database are unchanged
+- New page built around screenshots of the real app: hero with the waitlist form, how it works, hobby type, safety rules, questions
+- `src/components/WaitlistForm.tsx` — one Turnstile token per submit; says when a signup failed or the address is already on the list
+- `src/screens/people.webp` — retaken from the top of Nearby, with the map (hand-drawn) and the people below it
+- Colours and typefaces now match the app; logo and icons traced from `MafelyLogo.jpg`
+
+### Added
+- `src/app/{privacy,terms,guidelines}/page.tsx`, `src/components/LegalPage.tsx` — Privacy Policy, Terms of Service and Community Guidelines for the site and the app, written from the app's code. `/privacy#delete` and `/guidelines#child-safety` are the pages Google Play asks for
+- `src/app/page.tsx` — table comparing Mafely with group event sites and weekly dinners with strangers, without naming anyone
+- `src/app/page.tsx`, `src/lib/hobbies.ts` — every hobby in the app by category, after the hobby type section
+- `src/components/Glance.tsx` — eight more app screens at a glance: setup, hobby card, friend code, map, pokes, contact card, badges, first four weeks
+- `src/app/opengraph-image.png` — the old site linked to a share image that did not exist
+
+### Removed
+- Unsupported claims: "2,400+ people", "60+ communities", "12 cities", "Ads. Ever.", sample profiles shown as real people
+- `astro`, `motion`, `cobe`, `clsx`, `tailwind-merge`; the analytics tag that only held a placeholder token
+
 ## 2026-07-20 — Cloudflare Pages CSS/deploy fix
 
 ### Changed

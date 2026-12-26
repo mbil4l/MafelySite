@@ -1,4 +1,4 @@
-# Cloudflare Pages (static Astro + Functions in ./functions).
+# Cloudflare Pages (static Next.js export + Functions in ./functions).
 # Git deploy: build command = "npm run build", output directory = "dist".
 # Do NOT set a deploy command to "wrangler deploy" — use "wrangler pages deploy" or leave deploy empty.
 name = "mafely-site"
@@ -11,4 +11,4 @@ pages_build_output_dir = "./dist"
 # SUPABASE_URL = set in .dev.vars or CF Pages dashboard
 # SUPABASE_SERVICE_ROLE_KEY = set in .dev.vars or CF Pages dashboard (secret)
 # TURNSTILE_SECRET_KEY = set in .dev.vars or CF Pages dashboard (secret)
-# PUBLIC_TURNSTILE_SITE_KEY = set in .dev.vars and CF Pages env vars (public, safe to expose)
+# PUBLIC_TURNSTILE_SITE_KEY = needed when "npm run build" runs: set it in CF Pages env vars (public, safe to expose)

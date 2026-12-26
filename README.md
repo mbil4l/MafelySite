@@ -4,11 +4,20 @@ Marketing site for [Mafely](https://mafely.com). Collects waitlist emails via a 
 
 ## Stack
 
-- **Astro** (static output) + **Tailwind CSS v4**
+- **Next.js 16** (App Router, static export to `dist/`) + **Tailwind CSS v4**
 - **Cloudflare Pages** (hosting + Functions for the API endpoint)
 - **Supabase** (waitlist email storage via service role key — server-side only)
 - **Cloudflare Turnstile** (bot protection, verified server-side)
-- **Cloudflare Web Analytics** (privacy-friendly, no cookie banner)
+
+## Where things are
+
+- `src/app/page.tsx` — the page and its copy
+- `src/components/` — sections with behaviour: how it works, hobby type, waitlist form
+- `src/screens/` — screenshots of the real app with sample people. Replace them when the app changes
+- `src/lib/hobbies.ts` — the app's hobby list, copied from its `supabase/seed.sql`. Update it when the app's list changes
+- `src/lib/hobby-type.ts` — hobby card rules, copied from the app's `features/onboarding/result.ts`
+- `src/app/{privacy,terms,guidelines}/page.tsx` — the legal pages. They describe what the app really does, so update them, and their date, when the app's data, permissions or outside services change
+- `functions/api/waitlist.ts` — the signup endpoint
 
 ## Required environment variables
 
@@ -19,9 +28,9 @@ Set these as **Cloudflare Pages secrets** in the dashboard (Settings → Environ
 | `SUPABASE_URL` | Pages secret | Your Supabase project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | Pages secret | **Never expose to the client** |
 | `TURNSTILE_SECRET_KEY` | Pages secret | From Cloudflare Turnstile dashboard |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Pages env var (non-secret) | Rendered into the client HTML |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Pages env var (non-secret) | Read **at build time**. Without it nobody can join the waitlist. Redeploy after changing it |
 
-`PUBLIC_` prefix tells Astro it's safe to inline into the build; all others stay server-only in the Pages Function.
+`next.config.ts` puts `PUBLIC_TURNSTILE_SITE_KEY` into the browser bundle; all others stay server-only in the Pages Function.
 
 ## Supabase setup
 
@@ -33,18 +42,21 @@ Run `supabase/migrations/0001_waitlist_signups.sql` once against your project vi
 # 1. Install dependencies
 npm install
 
-# 2. Copy and fill env vars
-cp .dev.vars.example .dev.vars
-# Edit .dev.vars with real values
+# 2. Work on the page (http://localhost:3000, no waitlist endpoint)
+npm run dev
 
-# 3. Build Astro
-npm run build
+# 3. Or run it all, waitlist included (http://localhost:8788)
+cp .dev.vars.example .dev.vars   # then fill in real values
+PUBLIC_TURNSTILE_SITE_KEY=your-site-key npm run pages:dev
 
-# 4. Serve with Wrangler (runs Pages Functions locally)
-npx wrangler pages dev ./dist
+# Checks
+npm test
+npm run typecheck
 ```
 
-The site will be available at `http://localhost:8788`. The waitlist form at `/api/waitlist` runs in the Workers runtime exactly as it will in production.
+For testing, Cloudflare publishes Turnstile keys that always pass: site key `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`.
+
+ The waitlist form at `/api/waitlist` runs in the Workers runtime exactly as it will in production.
 
 ## Deploy to Cloudflare Pages
 
@@ -74,14 +86,14 @@ In the Cloudflare dashboard, confirm:
 | Deploy command | *(empty)* |
 | Project type | **Pages** (not Workers) |
 
-Then hard-refresh the site (Ctrl+Shift+R). In DevTools → Network, `/_astro/*.css` should return **200** with `Content-Type: text/css`.
+Then hard-refresh the site (Ctrl+Shift+R). In DevTools → Network, `/_next/static/chunks/*.css` should return **200** with `Content-Type: text/css`.
 
-If the deploy command is set to `npx wrangler deploy`, remove it or replace with `npm run deploy` — otherwise static assets in `dist/_astro/` never get uploaded.
+If the deploy command is set to `npx wrangler deploy`, remove it or replace with `npm run deploy` — otherwise static assets in `dist/_next/` never get uploaded.
 
 ## Post-deploy checklist
 
-- [ ] Set Cloudflare Web Analytics token in `src/layouts/BaseLayout.astro` (replace `REPLACE_WITH_CF_ANALYTICS_TOKEN`)
+- [ ] Optional: turn on Web Analytics in the Pages project (Metrics tab). It needs no code; mention it on `/privacy` if you do
 - [ ] Configure Cloudflare rate limiting rule in the Pages dashboard for `/api/waitlist` (recommended: 5 req/min per IP)
-- [ ] Verify Turnstile widget appears and blocks submission until solved
+- [ ] Join the waitlist with a real address. Turnstile stays hidden unless Cloudflare wants a click
 - [ ] Test duplicate email → friendly "already on the list" message
 - [ ] Attach custom domain `mafely.com` via Cloudflare DNS → Pages custom domain

@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* The app's own palette. Gold, coral, mint and periwinkle are its four "What are you up for?" tiles. */
+@theme {
+  --color-*: initial;
+  --color-ink: #241a22;
+  --color-plum: #231624;
+  --color-plum-light: #332130;
+  --color-plum-deep: #180f19;
+  --color-plum-rim: #5a4155;
+  --color-paper: #fff4e9;
+  --color-mauve: #b3aaac;
+  --color-gold: #e4b868;
+  --color-coral: #e66f60;
+  --color-mint: #90d0c0;
+  --color-periwinkle: #a7b3e6;
+  --color-logo: #32e48b;
+
+  --font-display: var(--font-dm-serif), Georgia, serif;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-plum);
+    color: var(--color-ink);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a,
+  button,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

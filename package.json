@@ -6,29 +6,24 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro",
-    "deploy": "npm run build && wrangler pages deploy",
-    "pages:dev": "npm run build && wrangler pages dev ./dist"
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "pages:dev": "npm run build && npx wrangler pages dev",
+    "deploy": "npm run build && npx wrangler pages deploy"
   },
   "dependencies": {
-    "@astrojs/react": "^6.0.0",
-    "@fontsource/fraunces": "^5.2.9",
-    "@fontsource/inter": "^5.2.8",
-    "@tailwindcss/vite": "^4.3.0",
-    "astro": "^6.4.6",
-    "clsx": "^2.1.1",
-    "cobe": "^2.0.1",
-    "motion": "^12.42.2",
+    "next": "^16.5.3",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "tailwind-merge": "^3.6.0",
-    "tailwindcss": "^4.3.0"
+    "react-dom": "^19.2.7"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
     "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3"
+    "@types/react-dom": "^19.2.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
   }
 }

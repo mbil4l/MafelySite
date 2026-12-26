@@ -1,7 +1,12 @@
 # build output
 dist/
-# generated types
-.astro/
+# Next.js
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# wrangler
+.wrangler/
 
 # dependencies
 node_modules/
@@ -23,3 +28,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Private notes: lists unfixed app problems
+ToLookInto.md
